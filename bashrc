@@ -2,7 +2,7 @@
 
 if [ "${BASH_VERSION}" = "" ]; then
 	echo "ERROR: BASH_VERSION not defined." >&2
-	echo "Please use BASH for using this script." >&2
+	echo "This script must be run in Bash." >&2
 	return 1 2> /dev/null || exit 1
 fi
 
@@ -18,16 +18,16 @@ fi
 
 if ! $FS_CUSTOMIZED_BASH_VERSION_SUPPORTED; then
 	echo "WARNING: Bash version not supported." >&2
-	echo "Please use BASH >= 4.3 to use this script." >&2
+	echo "This script requires Bash 4.3 or later." >&2
 fi
 
-# The recommended way for judging if our script is being sourced according to StackOverflow, since Bash 4.3
+# The StackOverflow-recommended way to detect whether this script is being sourced (requires Bash >= 4.3)
 # if ! [ "x${FUNCNAME[0]}" = "xsource" ]; then
 
 # MSYS2 way
 if [ "${BASH_SOURCE[0]}" = "${0}" ]; then
 	echo "ERROR: Directly running this script is not supported." >&2
-	echo "Please use \". $0\" for SOURCE-ing this script file." >&2
+	echo "Please source this file instead: \". $0\"" >&2
 	unset FS_CUSTOMIZED_BASH_VERSION_SUPPORTED
 	return 1 2> /dev/null || exit 1
 fi
@@ -37,7 +37,7 @@ if ! $FS_CUSTOMIZED_BASH_VERSION_SUPPORTED; then
 	return 1 2> /dev/null || exit 1
 fi
 
-# Since here, we can confirm that our script is being sourced.
+# From this point on, we know the script is being sourced.
 unset FS_CUSTOMIZED_BASH_VERSION_SUPPORTED
 
 FS_CUSTOMIZED_BASH_ROOT="$(dirname "${BASH_SOURCE[0]}")"
@@ -70,7 +70,7 @@ Fs_Customized_Bash_log()
 			;;
 	esac
 
-	# "`echo $@`" is preserved on purpose - word splitting and quoting is expanded
+	# "`echo $@`" is preserved on purpose - word splitting and quote expansion are applied
 	local contents="$(echo $@)"
 	if $tostderr; then
 		echo -e "$color""$contents""$FS_CUSTOMIZED_BASH_COLOR_CLEAR" >&2

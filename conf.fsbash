@@ -14,8 +14,8 @@ FS_CUSTOMIZED_BASH_COLOR_ERROR='\e[1;31m'
 FS_CUSTOMIZED_BASH_COLOR_CLEAR='\e[0;0m'
 
 # Path of dircolors
-# Since some distribution don't have GNU coreutils builtin, we should use a list for it and try to find GNU coreutils afterwards for aliasing
-# maybe "ls --color=auto" can be used to judge it? Non-GNU-Coreutils ls may be not able to recognize "--color" parameter and may just error out.
+# Since some distributions don't ship GNU coreutils, we keep a list of candidate paths and pick one when aliasing
+# maybe "ls --color=auto" can be used to judge it? Non-GNU ls may not be able to recognize the "--color" parameter and may just error out.
 # We may try "gls" first and do not try "ls" if "gls" is available
 declare -a FS_CUSTOMIZED_BASH_DIRCOLORS
 FS_CUSTOMIZED_BASH_DIRCOLORS[0]="/usr/bin/dircolors"
@@ -31,7 +31,7 @@ declare -a FS_CUSTOMIZED_BASH_LESSPIPE
 FS_CUSTOMIZED_BASH_LESSPIPE[0]="/usr/bin/lesspipe"
 
 # Path of git-prompt.sh
-# It exports a function called '__git_ps1' This function is called when constructing PS1.
+# It exports a function called '__git_ps1'. This function is called when PS1 is constructed.
 declare -a FS_CUSTOMIZED_BASH_GIT_PROMPT
 FS_CUSTOMIZED_BASH_GIT_PROMPT[0]="/usr/lib/git-core/git-sh-prompt" # Ubuntu
 FS_CUSTOMIZED_BASH_GIT_PROMPT[1]="/usr/share/git/completion/git-prompt.sh" # MSYS2

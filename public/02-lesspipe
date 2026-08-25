@@ -1,5 +1,5 @@
 # Logic inspired by Ubuntu default bashrc file
-# I don't think lesspipe is that useful. Just temporary left it here....
+# I don't think lesspipe is that useful. Just left it here temporarily....
 
 FS_CUSTOMIZED_BASH_LESSPIPE_EXE=
 for FS_CUSTOMIZED_BASH_LESSPIPE_PER in "${FS_CUSTOMIZED_BASH_LESSPIPE[@]}"; do

@@ -5,14 +5,14 @@ if [ -d "${HOME}/bin" ]; then
 	PATH="${HOME}/bin:${PATH}"
 fi
 
-# macOS aarch64 homebrew lies on /opt/homebrew/bin
+# macOS arm64 Homebrew lives at /opt/homebrew/bin
 if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ]; then
 	if [ -d /opt/homebrew/bin ]; then
 		PATH="/opt/homebrew/bin:${PATH}"
 	fi
 fi
 
-# python pip use $HOME/.local/bin
+# Python's pip uses $HOME/.local/bin
 if [ -d "${HOME}/.local/bin" ]; then
 	PATH="${HOME}/.local/bin:${PATH}"
 fi

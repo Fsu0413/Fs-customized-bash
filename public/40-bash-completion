@@ -1,5 +1,5 @@
-# 'dircolors -b' outputs a command line which sets environment variable LS_COLORS.
-# ls tool from GNU binutils recognizes this.
+# 'bash_completion' enables programmable completion for interactive shells.
+# We source the first existing file from the FS_CUSTOMIZED_BASH_COMPLETION list.
 
 FS_CUSTOMIZED_BASH_COMPLETION_EXE=
 for FS_CUSTOMIZED_BASH_COMPLETION_PER in "${FS_CUSTOMIZED_BASH_COMPLETION[@]}"; do
@@ -14,8 +14,8 @@ unset FS_CUSTOMIZED_BASH_COMPLETION_PER
 if [ -n "$FS_CUSTOMIZED_BASH_COMPLETION_EXE" ] ; then
 	. "$FS_CUSTOMIZED_BASH_COMPLETION_EXE"
 else
-	Fs_Customized_Bash_log warn None of working bash-completion is set in FS_CUSTOMIZED_BASH_COMPLETION
-	Fs_Customized_Bash_log warn Check installation of your distribution for where bash-completion shell exists, and add it in conf.fsbash
+	Fs_Customized_Bash_log warn "No working bash-completion file found among the paths in FS_CUSTOMIZED_BASH_COMPLETION."
+	Fs_Customized_Bash_log warn "Check your distribution's docs for the location of its bash-completion file, and add it to conf.fsbash."
 fi
 
 unset FS_CUSTOMIZED_BASH_COMPLETION_EXE

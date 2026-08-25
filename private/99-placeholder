@@ -2,11 +2,11 @@
 
 # This is a placeholder and checker for Fs-customized-bash.
 # Files under this folder (except this) should NOT be submitted.
-# This is for the case if it is used in company where information security takes place.
+# For use in a company with information security requirements.
 
 # This file must have name "99-placeholder" since this file checks it.
 
-# since this file is sourced, we can use ${BASH_SOURCE[0]} to get path of this file.
+# since this file is sourced, we can use ${BASH_SOURCE[0]} to get the path of this file.
 
 # unset this variable every time we are checking it.
 
@@ -36,8 +36,8 @@ if [ $? -ne 0 ]; then
 fi
 
 if ! [ "${FS_CUSTOMIZED_BASH_PRIVATE_CACHED_FILENAMES}" = "99-placeholder" ]; then
-	echo "WARNING: file other than 99-placeholder is submitted or cached in \"${FS_CUSTOMIZED_BASH_ROOT}/private\" folder." >&2
-	echo "This folder should only have the only 99-placeholder file submitted to public repository. Other files are treated as private ones." >&2
+	echo "WARNING: a file other than 99-placeholder is tracked by Git in the private folder." >&2
+	echo "Only 99-placeholder should be tracked in the public repository; all other files here are treated as private." >&2
 	FS_CUSTOMIZED_BASH_SUBMITTED_FILES_IN_PRIVATE=true
 	export FS_CUSTOMIZED_BASH_SUBMITTED_FILES_IN_PRIVATE
 fi

@@ -1,3 +1,2 @@
-
-/private/
-
+/private/*
+!/private/99-placeholder

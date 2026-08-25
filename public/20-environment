@@ -8,7 +8,7 @@ Fs_Customized_Bash_environment_func()
 	local FS_ENV_NAME=
 
 	if [ ${FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_N} -gt 0 ]; then
-		# Call callback func to see if there is any configured environment variables
+		# Call each callback to see if any environment variables are configured
 		for i in $(seq 0 $(expr ${FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_N} '-' 1)); do
 			local -n FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_CURRENT=FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC[${i}]
 			local FS_ENV_NAME_RET=$(${FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_CURRENT})
@@ -21,7 +21,7 @@ Fs_Customized_Bash_environment_func()
 	if [ "${FS_ENV_NUM}" -eq 1 ]; then
 		echo ' '"$FS_ENV_NAME"
 	elif [ "${FS_ENV_NUM}" -ge 2 ]; then
-		echo ' **MULTIPLE ENVIRONMENT DEFINITION**'
+		echo ' **MULTIPLE ENVIRONMENTS DETECTED**'
 	else
 		if [ -n "$MSYSTEM" ]; then
 			# MSYS2 case
@@ -30,7 +30,7 @@ Fs_Customized_Bash_environment_func()
 			# Termux case
 			echo ' Termux_'"$TERMUX_VERSION"
 		elif [ -r /etc/os-release ]; then
-			# on system which features a /etc/os-release in file system, use it
+			# On systems that have /etc/os-release, use it
 			# We use the first word of the "NAME" entry
 			(
 				. /etc/os-release

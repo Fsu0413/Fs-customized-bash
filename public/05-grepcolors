@@ -1,18 +1,18 @@
 FS_CUSTOMIZED_BASH_GREP=
 
-# treat ggrep is gnu version of grep
+# Treat ggrep as the GNU version of grep
 if command -v ggrep > /dev/null 2> /dev/null; then
 	FS_CUSTOMIZED_BASH_GREP=ggrep
 else
-	# GNU grep support -V for version
+	# GNU grep supports -V for version checking
 	if grep -V | grep -q -F 'GNU grep'; then
 		FS_CUSTOMIZED_BASH_GREP=grep
 	fi
 fi
 
 if [ -z "${FS_CUSTOMIZED_BASH_GREP}" ]; then
-	Fs_Customized_Bash_log warn No GNU grep installed in this distribution.
-	Fs_Customized_Bash_log warn Consider installing GNU grep from your package manager for colorized grep output.
+	Fs_Customized_Bash_log warn "No GNU grep found on this system."
+	Fs_Customized_Bash_log warn "Consider installing GNU grep via your package manager for colored grep output."
 else
 	alias grep="${FS_CUSTOMIZED_BASH_GREP} --color=auto"
 fi
