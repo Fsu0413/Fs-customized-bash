@@ -87,7 +87,7 @@ if [ -d "${FS_CUSTOMIZED_BASH_ROOT}/public" ]; then
 	while IFS= read -d '' FS_CUSTOMIZED_BASH_PUBLIC; do
 		Fs_Customized_Bash_log "Sourcing public file $(basename "${FS_CUSTOMIZED_BASH_PUBLIC}")"
 		. "${FS_CUSTOMIZED_BASH_PUBLIC}"
-	done < <(find "${FS_CUSTOMIZED_BASH_ROOT}/public" -type f -not -type d -print0 | sort -z)
+	done < <(find "${FS_CUSTOMIZED_BASH_ROOT}/public" -type f -not -type d -name '[0-9]*' -print0 | sort -z)
 	unset FS_CUSTOMIZED_BASH_PUBLIC
 fi
 
@@ -95,7 +95,7 @@ if [ -d "${FS_CUSTOMIZED_BASH_ROOT}/private" ]; then
 	while IFS= read -d '' FS_CUSTOMIZED_BASH_PRIVATE; do
 		Fs_Customized_Bash_log "Sourcing private file $(basename "${FS_CUSTOMIZED_BASH_PRIVATE}")"
 		. "${FS_CUSTOMIZED_BASH_PRIVATE}"
-	done < <(find "${FS_CUSTOMIZED_BASH_ROOT}/private" -type f -not -type d -print0 | sort -z)
+	done < <(find "${FS_CUSTOMIZED_BASH_ROOT}/private" -type f -not -type d -name '[0-9]*' -print0 | sort -z)
 	unset FS_CUSTOMIZED_BASH_PRIVATE
 fi
 
