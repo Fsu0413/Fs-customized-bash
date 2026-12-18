@@ -52,8 +52,18 @@ fi
 FS_CUSTOMIZE_BASH_INSTALL_BASHRC="$HOME/.bashrc"
 
 if [ -e "${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}" ]; then
-	mv "${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}" "${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}.backup"
-	echo "Backed up the original .bashrc to ${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}.backup"
+	# Timestamped backups: a fixed ".backup" name would let a second run
+	# overwrite (destroy) the backup made by the first run.
+	FS_CUSTOMIZE_BASH_INSTALL_BACKUP="${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}.backup.$(date +%Y%m%d-%H%M%S)"
+	FS_CUSTOMIZE_BASH_INSTALL_BACKUP_BASE="${FS_CUSTOMIZE_BASH_INSTALL_BACKUP}"
+	FS_CUSTOMIZE_BASH_INSTALL_BACKUP_N=1
+	while [ -e "${FS_CUSTOMIZE_BASH_INSTALL_BACKUP}" ]; do
+		# Same-second collision: try ".1", ".2", ... instead of stacking suffixes.
+		FS_CUSTOMIZE_BASH_INSTALL_BACKUP="${FS_CUSTOMIZE_BASH_INSTALL_BACKUP_BASE}.${FS_CUSTOMIZE_BASH_INSTALL_BACKUP_N}"
+		FS_CUSTOMIZE_BASH_INSTALL_BACKUP_N=$((FS_CUSTOMIZE_BASH_INSTALL_BACKUP_N + 1))
+	done
+	mv "${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}" "${FS_CUSTOMIZE_BASH_INSTALL_BACKUP}"
+	echo "Backed up the original .bashrc to ${FS_CUSTOMIZE_BASH_INSTALL_BACKUP}"
 fi
 
 echo "The following will be written to ${FS_CUSTOMIZE_BASH_INSTALL_BASHRC}."
