@@ -11,7 +11,10 @@ Fs_Customized_Bash_environment_func()
 		# Call each callback to see if any environment variables are configured
 		for i in $(seq 0 $(expr ${FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_N} '-' 1)); do
 			local -n FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_CURRENT=FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC[${i}]
-			local FS_ENV_NAME_RET=$(${FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_CURRENT})
+			# Assign separately from 'local': with 'local X=$(cmd)', $? reports the
+			# status of the 'local' builtin itself (always 0), masking the callback's exit status.
+			local FS_ENV_NAME_RET
+			FS_ENV_NAME_RET=$(${FS_CUSTOMIZED_BASH_ENVIRONMENT_CALLBACK_FUNC_CURRENT})
 			if [ $? -eq 0 ] && ! [ "$FS_ENV_NAME_RET" = "" ]; then
 				FS_ENV_NAME="${FS_ENV_NAME_RET}"
 				FS_ENV_NUM=$(expr "${FS_ENV_NUM}" '+' 1)
